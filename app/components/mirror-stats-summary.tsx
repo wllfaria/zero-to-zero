@@ -8,7 +8,8 @@ export type MirrorStatsSummaryProps = {
   firstMirrorPrice: number;
   lastMirrorPrice: number;
   mirrorPctIncrease: number;
-  biggestSingleDay: DailyDelta;
+  biggestSingleDay: DailyDelta | null;
+  since: string;
 };
 
 export const MirrorStatsSummary = ({
@@ -18,13 +19,14 @@ export const MirrorStatsSummary = ({
   lastMirrorPrice,
   mirrorPctIncrease,
   biggestSingleDay,
+  since,
 }: MirrorStatsSummaryProps) => {
   const stats: StatSummaryList = [
     {
       key: "avgDailyInflation",
       label: "avg daily increase",
       value: `${mirrorDailyInflation.toFixed(0)}d`,
-      sub: "per day since Jun 8",
+      sub: `per day since ${since}`,
     },
     {
       key: "totalInflation",
@@ -42,8 +44,8 @@ export const MirrorStatsSummary = ({
     {
       key: "biggestGap",
       label: "biggest gap in a day",
-      value: `${fmt(biggestSingleDay.delta)}`,
-      sub: biggestSingleDay.date,
+      value: biggestSingleDay ? `${fmt(biggestSingleDay.delta)}` : "—",
+      sub: biggestSingleDay?.date ?? "not enough data yet",
       roast: "ALERT",
     },
   ];

@@ -1,6 +1,0 @@
-{
-  "type": "module",
-  "scripts": {
-    "fetch:history": "node fetch-mirror-history.js"
-  }
-}

@@ -3,25 +3,16 @@
 import { useEffect } from "react";
 import { RiArrowDownSLine, RiArrowUpSLine } from "@remixicon/react";
 import { useOverlayData } from "../hooks/use-overlay-data";
+import { useBuildIdReload } from "../hooks/use-build-id-reload";
 import { fmt } from "../lib/utils";
 
 export default function Overlay() {
-  const { data } = useOverlayData();
+  const { data, error } = useOverlayData();
+  useBuildIdReload();
 
-  // the root layout paints an opaque body background for the rest of the
-  // app; this route needs a transparent page so OBS can key through it
   useEffect(() => {
-    const { body, documentElement: html } = document;
-    const prevBodyBg = body.style.background;
-    const prevHtmlBg = html.style.background;
-    body.style.background = "transparent";
-    html.style.background = "transparent";
-
-    return () => {
-      body.style.background = prevBodyBg;
-      html.style.background = prevHtmlBg;
-    };
-  }, []);
+    if (error) console.error("overlay data fetch failed:", error);
+  }, [error]);
 
   if (!data) return null;
 

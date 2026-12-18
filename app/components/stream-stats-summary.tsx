@@ -1,42 +1,26 @@
-import { useEtaToMirrorRoast } from "../hooks/use-eta-to-mirror-roast";
 import { StatsSummary, StatSummaryList } from "./stats-summary";
 
 export type StreamStatsSummaryProps = {
   totalHours: number;
-  totalSteams: number;
+  totalStreams: number;
   avgDailyHours: number;
   divPerHour: number;
   currentNetWorth: number;
-  daysToMirror: number;
-  divPerHourShortfall: number;
-  divPerHourToWin: number;
-  mirrorDailyInflation: number;
 };
 
 export const StreamStatsSummary = ({
   totalHours,
-  totalSteams,
+  totalStreams,
   avgDailyHours,
   divPerHour,
   currentNetWorth,
-  daysToMirror,
-  divPerHourShortfall,
-  divPerHourToWin,
-  mirrorDailyInflation,
 }: StreamStatsSummaryProps) => {
-  const { roast, subtitle, value } = useEtaToMirrorRoast({
-    daysToMirror,
-    divPerHourShortfall,
-    divPerHourToWin,
-    mirrorDailyInflation,
-  });
-
   const stats: StatSummaryList = [
     {
       key: "hoursStreamed",
       label: "total hours in prison",
       value: `${totalHours.toFixed(1)}h`,
-      sub: `across ${totalSteams} streams`,
+      sub: `across ${totalStreams} streams`,
       roast: "rookie numbers",
     },
     {
@@ -51,14 +35,6 @@ export const StreamStatsSummary = ({
       value: `${divPerHour.toFixed(1)}d`,
       sub: `${currentNetWorth}d total net worth`,
       roast: "hideout warrior DIESOFCRINGE",
-    },
-    {
-      key: "etaToMirror",
-      label: "eta to mirror",
-      value,
-      sub: subtitle,
-      roast: roast,
-      highlight: daysToMirror <= 0,
     },
   ];
 

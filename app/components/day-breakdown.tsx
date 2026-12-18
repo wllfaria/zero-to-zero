@@ -7,24 +7,22 @@ export type DayBreakdownProps = {
 
 export const DayBreakdown = ({ data }: DayBreakdownProps) => {
   return (
-    <details className="group border border-gray-200 dark:border-gray-800 rounded-lg">
-      <summary className="flex items-center justify-between px-4 py-3 cursor-pointer select-none text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900 rounded-lg">
-        Breakdown day by day
-        <span className="transition-transform group-open:rotate-180 text-gray-400">
+    <details className="group border border-gray-200 dark:border-gray-800">
+      <summary className="flex cursor-pointer select-none items-center justify-between px-4 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400 hover:bg-gray-50 dark:text-gray-500 dark:hover:bg-gray-900">
+        day by day
+        <span className="text-gray-400 transition-transform group-open:rotate-180">
           ▾
         </span>
       </summary>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto border-t border-gray-200 dark:border-gray-800">
+        <table className="w-full font-mono text-xs">
           <thead>
-            <tr className="border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400">
-              <th className="px-4 py-2 text-left font-medium">Date</th>
-              <th className="px-4 py-2 text-right font-medium">Farmer</th>
-              <th className="px-4 py-2 text-right font-medium">Mirror</th>
-              <th className="px-4 py-2 text-right font-medium">
-                lil gup needs
-              </th>
+            <tr className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500">
+              <th className="px-4 py-2 text-left font-medium">date</th>
+              <th className="px-4 py-2 text-right font-medium">farmer</th>
+              <th className="px-4 py-2 text-right font-medium">mirror</th>
+              <th className="px-4 py-2 text-right font-medium">lil gup needs</th>
             </tr>
           </thead>
           <tbody>
@@ -35,9 +33,9 @@ export const DayBreakdown = ({ data }: DayBreakdownProps) => {
               return (
                 <tr
                   key={row.date}
-                  className="border-t border-gray-100 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-900/50"
+                  className="border-t border-gray-100 hover:bg-gray-50 dark:border-gray-800/50 dark:hover:bg-gray-900/50"
                 >
-                  <td className="px-4 py-2 text-gray-600 dark:text-gray-400">
+                  <td className="px-4 py-2 text-gray-500 dark:text-gray-400">
                     {row.date}
                   </td>
                   <td className="px-4 py-2 text-right tabular-nums text-gray-900 dark:text-gray-100">
@@ -46,17 +44,7 @@ export const DayBreakdown = ({ data }: DayBreakdownProps) => {
                   <td className="px-4 py-2 text-right tabular-nums text-gray-900 dark:text-gray-100">
                     {fmt(mirror)}
                   </td>
-                  <td
-                    className={`px-4 py-2 text-right tabular-nums font-medium ${
-                      diff == null
-                        ? "text-gray-400"
-                        : diff > 0
-                          ? "text-green-600 dark:text-green-400"
-                          : diff < 0
-                            ? "text-red-500 dark:text-red-400"
-                            : "text-gray-500"
-                    }`}
-                  >
+                  <td className="px-4 py-2 text-right tabular-nums text-gray-500 dark:text-gray-400">
                     {diff == null
                       ? "—"
                       : diff > 0

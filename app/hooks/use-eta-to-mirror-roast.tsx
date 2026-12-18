@@ -11,9 +11,7 @@ export type UseEtaToMirrorInput = {
   mirrorDailyInflation: number;
 };
 
-export type UseEtaToMirror = (
-  input: UseEtaToMirrorInput,
-) => UseEtaToMirrorResult;
+export type UseEtaToMirror = (input: UseEtaToMirrorInput) => UseEtaToMirrorResult;
 
 const getValue = (daysToMirror: number) => {
   if (daysToMirror <= 0) return "WE GOT IT";
@@ -37,12 +35,23 @@ const getSubtitle = ({
   return `mirror inflating +${mirrorDailyInflation.toFixed(0)}d/day`;
 };
 
+const randomInfinityQuote = () => {
+  const quotes = [
+    "maybe we should give up",
+    "can lil gup lock in?",
+    "its cooked",
+    "maybe we get it before next league",
+  ];
+
+  return quotes[Math.floor(Math.random() * quotes.length)];
+};
+
 const getRoast = (daysToMirror: number) => {
-  if (daysToMirror <= 0) return "WE ACTUALLY DID IT";
-  else if (daysToMirror >= Infinity) return "maybe we should give up";
+  if (daysToMirror <= 0) return "lil bro did it";
+  else if (daysToMirror >= Infinity) return randomInfinityQuote();
   else if (daysToMirror >= 50) return "almost there copium";
-  else if (daysToMirror >= 20) return "guys trust we're getting close";
-  else return "and he said hideout would be harder";
+  else if (daysToMirror >= 20) return "guys trust";
+  else return "surely today";
 };
 
 export const useEtaToMirrorRoast: UseEtaToMirror = (input) => {
