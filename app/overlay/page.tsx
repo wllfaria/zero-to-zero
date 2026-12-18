@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
-import { RiArrowDownSLine, RiArrowUpSLine } from "@remixicon/react";
 import { useOverlayData } from "../hooks/use-overlay-data";
 import { useBuildIdReload } from "../hooks/use-build-id-reload";
 import { fmt } from "../lib/utils";
+
+const Cell = ({ label, value, delta }: { label: string; value: string; delta?: string }) => (
+  <div>
+    <div className="text-[10px] uppercase tracking-widest text-white/50">{label}</div>
+    <div className="mt-1 flex items-center gap-1.5 text-2xl font-semibold tabular-nums">
+      {value}
+      {delta && <span className="text-xs font-normal text-white/50">{delta}</span>}
+    </div>
+  </div>
+);
 
 export default function Overlay() {
   const { data, error } = useOverlayData();
@@ -16,59 +25,43 @@ export default function Overlay() {
 
   if (!data) return null;
 
-  const progressPct = Math.min(
-    100,
-    Math.max(0, (data.netWorth / data.mirrorPrice) * 100),
-  );
+  const progressPct = Math.min(100, Math.max(0, (data.netWorth / data.mirrorPrice) * 100));
   const mirrorAcquired = data.daysToMirror != null && data.daysToMirror <= 0;
-  const eta = data.daysToMirror == null ? "cooked" : `~${data.daysToMirror}d`;
+  const delta =
+    data.mirrorPriceDelta === 0
+      ? undefined
+      : `${data.mirrorPriceDelta > 0 ? "▲" : "▼"} ${fmt(Math.abs(data.mirrorPriceDelta))}`;
 
   return (
-    <div className="inline-flex flex-col gap-3 rounded-lg bg-black/70 p-4 text-white backdrop-blur-sm">
-      <div className="flex gap-6">
-        <div>
-          <div className="text-xs uppercase opacity-70">Net worth</div>
-          <div className="text-2xl font-bold">{fmt(data.netWorth)}</div>
+    <div className="inline-flex flex-col bg-black font-mono text-white">
+      <div className="flex gap-6 px-4 py-3">
+        <Cell label="net worth" value={fmt(data.netWorth)} />
+        <Cell label="mirror price" value={fmt(data.mirrorPrice)} delta={delta} />
+      </div>
+
+      <div className="px-4 pb-3">
+        <div className="h-1.5 w-60 bg-white/10">
+          {progressPct > 0 && (
+            <div
+              className="h-full"
+              style={{
+                width: `${progressPct}%`,
+                backgroundImage: "linear-gradient(to right, #ffffff, #10b981)",
+                backgroundSize: `${(100 / progressPct) * 100}% 100%`,
+                backgroundPosition: "left",
+              }}
+            />
+          )}
         </div>
-        <div>
-          <div className="text-xs uppercase opacity-70">Mirror price</div>
-          <div className="flex items-center gap-1 text-2xl font-bold">
-            {fmt(data.mirrorPrice)}
-            {data.mirrorPriceDelta !== 0 && (
-              <span
-                className={`flex items-center text-sm font-medium ${
-                  data.mirrorPriceDelta > 0 ? "text-red-400" : "text-green-400"
-                }`}
-              >
-                {data.mirrorPriceDelta > 0 ? (
-                  <RiArrowUpSLine size={16} />
-                ) : (
-                  <RiArrowDownSLine size={16} />
-                )}
-                {fmt(Math.abs(data.mirrorPriceDelta))}
-              </span>
-            )}
-          </div>
+        <div className="mt-1.5 text-[10px] uppercase tracking-widest text-white/50">
+          {progressPct.toFixed(1)}%
+          {!mirrorAcquired && ` · mirror +${fmt(data.mirrorDailyInflation)}/day`}
         </div>
       </div>
 
-      <div>
-        <div className="h-2 w-56 overflow-hidden rounded-full bg-white/20">
-          <div
-            className="h-full rounded-full bg-emerald-400"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-        <div className="mt-1 text-xs opacity-70">{progressPct.toFixed(1)}%</div>
-      </div>
-
-      {mirrorAcquired ? (
-        <div className="text-sm font-bold tracking-wide text-emerald-400">
-          WE GOT IT 🪞
-        </div>
-      ) : (
-        <div className="text-xs opacity-70">
-          ETA {eta} · mirror +{fmt(data.mirrorDailyInflation)}/day
+      {mirrorAcquired && (
+        <div className="bg-white px-4 py-2 text-center text-xs font-semibold uppercase tracking-widest text-black">
+          we got it 🪞
         </div>
       )}
     </div>

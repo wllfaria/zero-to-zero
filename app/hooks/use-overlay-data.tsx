@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 const RAW_BASE = "https://raw.githubusercontent.com/wllfaria/zero-to-zero/main/data/runs";
 
-// 2 minutes
-const POLL_INTERVAL_MS = 2 * 60 * 1000;
+// 1 minute
+const POLL_INTERVAL_MS = 1 * 60 * 1000;
 
 export type OverlayData = {
   updatedAt: string;
