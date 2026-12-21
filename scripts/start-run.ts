@@ -97,6 +97,7 @@ function startRun() {
   );
   console.log(`started run ${newRunId} (league: ${league}, playstyle: ${playstyle}, startDate: ${startDate})`);
   console.log("remember to git add/commit/push data/runs/** to publish this.");
+  console.log("remember to reset the net worth cell in the Google Sheet to 0 for the new run.");
 }
 
 startRun();

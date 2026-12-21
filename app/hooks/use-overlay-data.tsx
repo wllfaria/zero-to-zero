@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 
-const RAW_BASE = "https://raw.githubusercontent.com/wllfaria/zero-to-zero/main/data/runs";
-
 // 1 minute
 const POLL_INTERVAL_MS = 1 * 60 * 1000;
+
+// dev-only: open /overlay?mock=1 to randomize netWorth every few seconds in
+// place, so text/color transitions can be watched without editing the sheet.
+const MOCK_INTERVAL_MS = 3 * 1000;
 
 export type OverlayData = {
   updatedAt: string;
@@ -14,11 +16,15 @@ export type OverlayData = {
   daysToMirror: number | null;
 };
 
-async function fetchNoCache<T>(url: string): Promise<T> {
-  // cache-bust: raw.githubusercontent.com serves stale content for a few minutes otherwise
-  const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+async function fetchOverlayData(): Promise<OverlayData> {
+  const res = await fetch("/api/overlay", { cache: "no-store" });
   if (!res.ok) throw new Error(`request failed with ${res.status}`);
   return res.json();
+}
+
+function isMockMode(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("mock") === "1";
 }
 
 export function useOverlayData() {
@@ -30,12 +36,7 @@ export function useOverlayData() {
 
     const fetchData = async () => {
       try {
-        const { currentRunId } = await fetchNoCache<{ currentRunId: string }>(
-          `${RAW_BASE}/index.json`,
-        );
-        const overlayData = await fetchNoCache<OverlayData>(
-          `${RAW_BASE}/${currentRunId}/overlay-data.json`,
-        );
+        const overlayData = await fetchOverlayData();
         if (!cancelled) {
           setData(overlayData);
           setError(null);
@@ -48,6 +49,25 @@ export function useOverlayData() {
     };
 
     fetchData();
+
+    if (isMockMode()) {
+      const interval = setInterval(() => {
+        setData((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            netWorth: Math.round(Math.random() * prev.mirrorPrice * 1.1),
+            updatedAt: new Date().toISOString(),
+          };
+        });
+      }, MOCK_INTERVAL_MS);
+
+      return () => {
+        cancelled = true;
+        clearInterval(interval);
+      };
+    }
+
     const interval = setInterval(fetchData, POLL_INTERVAL_MS);
 
     return () => {

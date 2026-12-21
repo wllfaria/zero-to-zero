@@ -1,6 +1,12 @@
-import { readFileSync, readdirSync } from "fs";
+import { readFileSync, readdirSync, writeFileSync } from "fs";
 import { join } from "path";
-import { computeChallengeStats, type ChallengeStats, type DailyHours, type DailyRate } from "./challenge-stats";
+import {
+  buildOverlaySnapshot,
+  computeChallengeStats,
+  type ChallengeStats,
+  type DailyHours,
+  type DailyRate,
+} from "./challenge-stats";
 
 const RUNS_DIR = join(process.cwd(), "data", "runs");
 
@@ -76,4 +82,11 @@ export function getRunRawData(id: string): {
 export function getRunStats(id: string): ChallengeStats {
   const { mirrorHistory, farmerProgress, streamData } = getRunRawData(id);
   return computeChallengeStats(mirrorHistory, farmerProgress, streamData);
+}
+
+export function writeOverlaySnapshot(id: string) {
+  const { mirrorHistory, farmerProgress, streamData } = getRunRawData(id);
+  const snapshot = buildOverlaySnapshot(mirrorHistory, farmerProgress, streamData);
+  writeFileSync(runPaths(id).overlayData, JSON.stringify(snapshot, null, 2) + "\n");
+  return snapshot;
 }

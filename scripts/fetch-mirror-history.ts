@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "fs";
-import { getCurrentRunId, getRunMeta, runPaths } from "../lib/runs";
-import { buildOverlaySnapshot, type DailyRate } from "../lib/challenge-stats";
+import { getCurrentRunId, getRunMeta, runPaths, writeOverlaySnapshot } from "../lib/runs";
+import type { DailyRate } from "../lib/challenge-stats";
 
 type NinjaPricePoint = {
   timestamp: string;
@@ -36,15 +36,7 @@ function lastByDay(history: NinjaPricePoint[]): DailyRate[] {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function updateOverlayData(runId: string, mirrorHistory: DailyRate[]) {
-  const paths = runPaths(runId);
-  const farmerProgress: DailyRate[] = JSON.parse(
-    readFileSync(paths.farmerProgress, "utf-8"),
-  );
-  const streamData = JSON.parse(readFileSync(paths.streamData, "utf-8"));
-
-  const snapshot = buildOverlaySnapshot(mirrorHistory, farmerProgress, streamData);
-  writeFileSync(paths.overlayData, JSON.stringify(snapshot, null, 2) + "\n");
+function logOverlaySnapshot(runId: string, snapshot: ReturnType<typeof writeOverlaySnapshot>) {
   console.log(
     `[${runId}] overlay data updated: net worth ${snapshot.netWorth}d, mirror ${snapshot.mirrorPrice}d, ETA ${
       snapshot.daysToMirror === 0 ? "WE GOT IT" : (snapshot.daysToMirror ?? "cooked")
@@ -89,7 +81,7 @@ async function fetchNinjaHistory() {
       `[${runId}] added ${latestDay.date} (${latestDay.rate}d) to mirror history`,
     );
 
-    updateOverlayData(runId, mirrorHistory);
+    logOverlaySnapshot(runId, writeOverlaySnapshot(runId));
   } catch (err) {
     console.error("failed to fetch ninja mirror price history", err);
     process.exit(1);
