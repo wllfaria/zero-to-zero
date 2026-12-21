@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@number-flow/react": "^0.6.2",
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "geist": "^1.7.2",
     "next": "16.2.9",
