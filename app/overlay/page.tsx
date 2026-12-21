@@ -33,7 +33,7 @@ export default function Overlay() {
       : `${data.mirrorPriceDelta > 0 ? "▲" : "▼"} ${fmt(Math.abs(data.mirrorPriceDelta))}`;
 
   return (
-    <div className="inline-flex flex-col bg-black font-mono text-white">
+    <div className="inline-flex flex-col border border-white/20 bg-black font-mono text-white">
       <div className="flex gap-6 px-4 py-3">
         <Cell label="net worth" value={fmt(data.netWorth)} />
         <Cell label="mirror price" value={fmt(data.mirrorPrice)} delta={delta} />
