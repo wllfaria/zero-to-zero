@@ -33,7 +33,7 @@ export const StreamStatsSummary = ({
       key: "divPerHour",
       label: "div / hour",
       value: `${divPerHour.toFixed(1)}d`,
-      sub: `${currentNetWorth}d total net worth`,
+      sub: `${currentNetWorth}d nw / time streamed`,
       roast: "hideout warrior DIESOFCRINGE",
     },
   ];

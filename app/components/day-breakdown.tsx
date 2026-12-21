@@ -10,9 +10,7 @@ export const DayBreakdown = ({ data }: DayBreakdownProps) => {
     <details className="group border border-gray-200 dark:border-gray-800">
       <summary className="flex cursor-pointer select-none items-center justify-between px-4 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-gray-400 hover:bg-gray-50 dark:text-gray-500 dark:hover:bg-gray-900">
         day by day
-        <span className="text-gray-400 transition-transform group-open:rotate-180">
-          ▾
-        </span>
+        <span className="text-gray-400 transition-transform group-open:rotate-180">▾</span>
       </summary>
 
       <div className="overflow-x-auto border-t border-gray-200 dark:border-gray-800">
@@ -35,9 +33,7 @@ export const DayBreakdown = ({ data }: DayBreakdownProps) => {
                   key={row.date}
                   className="border-t border-gray-100 hover:bg-gray-50 dark:border-gray-800/50 dark:hover:bg-gray-900/50"
                 >
-                  <td className="px-4 py-2 text-gray-500 dark:text-gray-400">
-                    {row.date}
-                  </td>
+                  <td className="px-4 py-2 text-gray-500 dark:text-gray-400">{row.date}</td>
                   <td className="px-4 py-2 text-right tabular-nums text-gray-900 dark:text-gray-100">
                     {fmt(farmer)}
                   </td>
@@ -45,13 +41,9 @@ export const DayBreakdown = ({ data }: DayBreakdownProps) => {
                     {fmt(mirror)}
                   </td>
                   <td className="px-4 py-2 text-right tabular-nums text-gray-500 dark:text-gray-400">
-                    {diff == null
-                      ? "—"
-                      : diff > 0
-                        ? `+${fmt(diff)} ahead`
-                        : diff < 0
-                          ? `${fmt(diff)} to go`
-                          : "exactly there"}
+                    {diff == null && "-"}
+                    {diff != null && diff < 0 && `${fmt(Math.abs(diff))}`}
+                    {diff != null && diff >= 0 && "he got it madge"}
                   </td>
                 </tr>
               );

@@ -20,7 +20,7 @@ export const StatsSummary = ({ stats }: StatsSummaryProps) => {
 
   return (
     <section
-      className={`grid grid-cols-2 gap-px border border-gray-200 bg-gray-200 dark:border-gray-800 dark:bg-gray-800 ${columnClass}`}
+      className={`grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 dark:border-gray-800 dark:bg-gray-800 ${columnClass}`}
     >
       {stats.map(({ key, label, value, sub, roast }) => (
         <div key={key} className="bg-white dark:bg-black">

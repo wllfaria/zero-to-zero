@@ -62,11 +62,10 @@ export const StatusLine = ({
         : `~${daysToMirror}D`;
 
   return (
-    <div className="grid grid-cols-4 divide-x divide-gray-200 border border-gray-200 dark:divide-gray-800 dark:border-gray-800">
+    <div className="grid grid-cols-3 divide-x divide-gray-200 border border-gray-200 dark:divide-gray-800 dark:border-gray-800">
       <Cell label="net worth" value={fmt(netWorth)} />
       <Cell label="mirror price" value={hasMirrorPrice ? fmt(mirrorPrice) : "—"} />
       <Cell label="gap" value={gap == null ? "—" : fmt(gap)} />
-      <Cell label="eta" value={eta} invert={gotIt} caption={etaCaption} />
     </div>
   );
 };
