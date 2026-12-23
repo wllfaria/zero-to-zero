@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T13:18:50.959Z",
+  "updatedAt": "2026-12-23T19:49:13.291Z",
   "netWorth": 550,
-  "mirrorPrice": 2011,
-  "mirrorPriceDelta": -136,
-  "mirrorDailyInflation": 133,
-  "daysToMirror": 340
+  "mirrorPrice": 2022,
+  "mirrorPriceDelta": -125,
+  "mirrorDailyInflation": 135,
+  "daysToMirror": 701
 }
