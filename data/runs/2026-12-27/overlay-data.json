@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T00:14:29.800Z",
-  "netWorth": 0,
-  "mirrorPrice": 3441,
-  "mirrorPriceDelta": 730,
-  "mirrorDailyInflation": 425,
+  "updatedAt": "2026-12-30T07:42:32.339Z",
+  "netWorth": 150,
+  "mirrorPrice": 3615,
+  "mirrorPriceDelta": 174,
+  "mirrorDailyInflation": 341,
   "daysToMirror": null
 }
