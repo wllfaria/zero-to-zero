@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "date": "2026-12-27",
+    "hoursStreamed": 11
+  },
+  {
+    "date": "2026-12-28",
+    "hoursStreamed": 11
+  },
+  {
+    "date": "2026-12-29",
+    "hoursStreamed": 11
+  }
+]
