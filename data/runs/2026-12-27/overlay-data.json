@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T07:57:01.026Z",
+  "updatedAt": "2027-01-01T16:31:20.329Z",
   "netWorth": 150,
-  "mirrorPrice": 3530,
-  "mirrorPriceDelta": -106,
-  "mirrorDailyInflation": 188,
+  "mirrorPrice": 3443,
+  "mirrorPriceDelta": -193,
+  "mirrorDailyInflation": 170,
   "daysToMirror": null
 }
